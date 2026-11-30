@@ -21,6 +21,7 @@ import {
   Sparkles,
   Scale,
   Download,
+  Presentation,
 } from 'lucide-react';
 import { COURSE_INFO } from '../../data';
 import { ViewType, ModalType } from '../../types';
@@ -722,18 +723,32 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
         </div>
 
         {/* =========================================================================
-            10. REPORT, SLIDES, VIDEO & AI DISCLOSURE
+            10. TECHNICAL REPORT
            ========================================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white p-6 rounded-xl border border-[#eaedff] shadow-xs space-y-3">
-            <div className="flex items-center space-x-2 border-b border-[#f2f3ff] pb-2.5">
-              <FileText className="w-4 h-4 text-[#0037b0]" />
-              <h2 className="font-serif text-[16px] font-medium text-[#131b2e]">Report &amp; Slides</h2>
+        <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#eaedff] shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f2f3ff] pb-3">
+            <div className="flex items-center space-x-3">
+              <FileText className="w-5 h-5 text-[#0037b0]" />
+              <h2 className="font-serif text-[18px] font-medium text-[#131b2e]">
+                Technical Report
+              </h2>
             </div>
-            <p className="text-[13px] text-[#515f74]">
-              Document: <code className="font-mono text-[11px] bg-[#f2f3ff] px-1.5 py-0.5 rounded text-[#0037b0] font-semibold">Murph_A3_Report.pdf</code> · Presentation slides will be linked here upon final export.
-            </p>
-            <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#dcfce7] text-[#166534] border border-[#bbf7d0]">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              Final Report Available
+            </span>
+          </div>
+
+          <div className="p-5 bg-[#fbfcfe] rounded-xl border border-[#eaedff] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h3 className="text-[15px] font-semibold text-[#131b2e] leading-snug">
+                Multi-Label Movie Genre Prediction from Posters &amp; Plots via Gated Multimodal Fusion
+              </h3>
+              <p className="text-[12px] text-[#515f74]">
+                Document: <code className="font-mono text-[11px] bg-[#f2f3ff] px-1.5 py-0.5 rounded text-[#0037b0] font-semibold">Murph_A3_Report.pdf</code> · Author: {COURSE_INFO.author} ({COURSE_INFO.studentId}) · Advisor: {COURSE_INFO.instructor}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <a
                 href={`${BASE}Murph_A3_Report.pdf`}
                 target="_blank"
@@ -763,6 +778,21 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
                 <ExternalLink className="w-3 h-3 opacity-70" />
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* =========================================================================
+            11. PRESENTATION SLIDES & YOUTUBE VIDEO (SEPARATE SECTIONS)
+           ========================================================================= */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white p-6 rounded-xl border border-[#eaedff] shadow-xs space-y-3">
+            <div className="flex items-center space-x-2 border-b border-[#f2f3ff] pb-2.5">
+              <Presentation className="w-4 h-4 text-[#0037b0]" />
+              <h2 className="font-serif text-[16px] font-medium text-[#131b2e]">Presentation Slides</h2>
+            </div>
+            <p className="text-[13px] text-[#515f74]">
+              Oral defense slides (<code className="font-mono text-[11px] bg-[#f2f3ff] px-1.5 py-0.5 rounded text-[#131b2e]">CO3133-Semester-261 – Group [2352821] – Assignment [3].pdf</code>) will be linked here upon final export.
+            </p>
           </div>
 
           <div className="bg-white p-6 rounded-xl border border-[#eaedff] shadow-xs space-y-3">
