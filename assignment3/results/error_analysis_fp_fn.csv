@@ -1,0 +1,6 @@
+Model,TP,FP (Extra Genres),FN (Missed Genres),Avg_Pred_Genres,Avg_True_Genres
+M1 (Poster-only),6453,12950,3225,4.99,2.49
+M2 (Plot-only),6990,4587,2688,2.98,2.49
+M3 (Concat),7233,5184,2445,3.19,2.49
+M4 (Gated),6659,3826,3019,2.69,2.49
+A1 (Fixed 0.5),6952,4459,2726,2.93,2.49

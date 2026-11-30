@@ -1,0 +1,6 @@
+Model ID,Architecture,Val Threshold,Macro-F1 (Primary),Micro-F1,Exact-Match Acc,Macro-F1 (@0.5),Head Params,Train Time (s),Head Latency on Cache (ms/sample)
+M1,M1 (Poster-only),0.15,0.3033,0.4438,0.0157,0.1967,"75,671",16.66,0.0139
+M2,M2 (Plot-only),0.3,0.5791,0.6577,0.1673,0.5352,"108,439",12.65,0.0138
+M3,M3 (Simple Concat Fusion),0.25,0.6043,0.6547,0.1449,0.5741,"200,727",17.75,0.0156
+M4,M4 (Learned Gated Fusion),0.35,0.5931,0.6605,0.185,0.5602,"182,744",19.61,0.0183
+A1,A1 (Fixed Gate 0.5 Ablation),0.3,0.5991,0.6593,0.1629,0.5695,"174,487",17.26,0.0172

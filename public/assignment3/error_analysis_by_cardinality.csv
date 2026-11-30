@@ -1,0 +1,5 @@
+True_Cardinality,Num_Movies,M2_ExactMatch,M4_ExactMatch,M4_Avg_FP,M4_Avg_FN
+1 genre,911,0.2514,0.3128,1.13,0.12
+2 genres,1200,0.1667,0.2067,1.03,0.51
+3 genres,1045,0.1522,0.1282,0.92,0.98
+4+ genres,735,0.0857,0.0721,0.81,1.75

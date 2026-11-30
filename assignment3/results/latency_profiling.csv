@@ -1,0 +1,6 @@
+Model ID,Architecture,Head Latency on Cache (ms/sample),Full Pipeline E2E Latency (ms/sample)
+M1,M1 (Poster-only),0.0139,8.0
+M2,M2 (Plot-only),0.0138,10.5
+M3,M3 (Simple Concat Fusion),0.0156,12.88
+M4,M4 (Learned Gated Fusion),0.0183,12.81
+A1,A1 (Fixed Gate 0.5 Ablation),0.0172,12.88
