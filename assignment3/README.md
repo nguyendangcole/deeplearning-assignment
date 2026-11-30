@@ -4,13 +4,13 @@
 
 ![Course](https://img.shields.io/badge/Course-CO3133%20Deep%20Learning-blue?style=for-the-badge)
 ![Assignment](https://img.shields.io/badge/Assignment-03%20Multimodal-003366?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Planned%20Milestone-lightgrey?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
 ![Weight](https://img.shields.io/badge/Weight-30%25%20Course%20Grade-informational?style=for-the-badge)
 
-**Representation Learning, Cross-Modal Fusion & Alignment Evaluation across Heterogeneous Modalities**  
+**Multi-Label Movie Genre Classification from Posters & Plot Summaries using Gated Multimodal Fusion (MM-IMDb)**  
 *Faculty of Computer Science and Engineering — Ho Chi Minh City University of Technology (HCMUT)*
 
-[Live Web Showcase](https://nguyendangcole.github.io/deeplearning-assignment/#/assignment-3) • [Main Repository](https://github.com/nguyendangcole/deeplearning-assignment) • [Course Handbook](../handbook-ene.pdf)
+[Live Web Showcase](https://nguyendangcole.github.io/deeplearning-assignment/#/assignment-3) • [Main Repository](https://github.com/nguyendangcole/deeplearning-assignment) • [Notebook](notebooks/MM_IMDb_Multimodal_Assignment3.ipynb)
 
 </div>
 
@@ -23,74 +23,76 @@
 | **Student** | **Đặng Duy Nguyên** (Student ID: `2352821`) |
 | **Advisor** | **Dr. Lê Thành Sách** |
 | **Course** | Deep Learning and Its Applications (`CO3133`) — Semester 261 |
-| **Topic** | Multimodal Deep Learning (Image-Text, Vision-Language, VQA, or Audio-Visual) |
+| **Task** | Multi-Label Image–Text Classification (23 Movie Genres) |
+| **Dataset** | **MM-IMDb** (`pranavmr/MM-IMDb`, Apache-2.0) — 25,945 clean Poster + Plot pairs |
+| **Hardware** | NVIDIA L4 GPU (Google Colab) |
 | **Contribution** | **30%** of total course project grade |
-| **Current Milestone** | Milestone M1 Proposal (Upcoming) |
 
 ---
 
-## 🗓️ 2. Milestone Roadmap & Deliverables
+## 🎯 2. Models & Experimental Results (Test Set, N = 3,891)
 
-As defined in **Section 7 of the HCMUT Course Project Handbook**:
+Both encoders are frozen (`ResNet-18` 512-d for posters; `DistilBERT` 768-d for plots), and all five heads are trained under an identical protocol (`AdamW`, `BCEWithLogitsLoss`, early stopping on Validation Macro-F1, and validation-tuned thresholds):
 
-| Milestone | Deadline (23:59 GMT+7) | Description & Required Minimum Deliverables | Status |
-| :--- | :---: | :--- | :---: |
-| **M1 Proposal** | **18 Nov 2026** | Multimodal task formulation, paired dataset proposal ($\ge 5,000$ pairs), unimodal baseline plan | Upcoming |
-| **M2 Draft** | **25 Nov 2026** | Unimodal Baseline A, Unimodal Baseline B, Simple fusion baseline with initial quantitative metrics | Upcoming |
-| **M3 Final** | **02 Dec 2026** | Advanced cross-modal fusion architecture, ablation study, alignment evaluation, report (PDF), presentation slides & video defense | Upcoming |
+| Model ID | Architecture | Val Th | Macro-F1 (Primary) | Micro-F1 | Exact-Match Acc | Head Params | Train Time |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **M1** | Poster-only (`ResNet-18` + MLP) | 0.15 | 0.3033 | 0.4438 | 0.0157 | 75,671 | 16.66 s |
+| **M2** | Plot-only (`DistilBERT` + MLP) | 0.30 | 0.5791 | 0.6577 | 0.1673 | 108,439 | 12.65 s |
+| **M3** | Simple Concat Fusion | 0.25 | **0.6043** | 0.6547 | 0.1449 | 200,727 | 17.75 s |
+| **M4** | Learned Gated Fusion | 0.35 | 0.5931 | **0.6605** | **0.1850** | 182,744 | 19.61 s |
+| **A1** | Fixed 50/50 Gate (Ablation) | 0.30 | 0.5991 | 0.6593 | 0.1629 | 174,487 | 17.26 s |
 
----
-
-## 🎯 3. Core Technical & Experimental Requirements
-
-In adherence to **Part IV (Assignment 3)** of the Course Handbook:
-
-1. **Dataset Requirements:**
-   * Paired multimodal dataset with **$\ge 2$ genuine modalities** (e.g., Image-Text, RGB-Depth, Audio-Spectrogram & Text).
-   * Minimum **$\ge 5,000$ aligned pairs**.
-   * Split verification and leakage prevention across paired instances.
-
-2. **Methodology & Architectural Components:**
-   * **Unimodal Baseline A:** Independent model trained strictly on Modality A.
-   * **Unimodal Baseline B:** Independent model trained strictly on Modality B.
-   * **Simple Fusion Baseline:** Early fusion (feature concatenation) or late fusion (decision ensemble / average pooling).
-   * **Advanced Multimodal Fusion:** Cross-attention transformer, dual-encoder contrastive alignment (e.g., CLIP-style), or co-attention mechanism.
-
-3. **Evaluation Protocol:**
-   * Downstream task performance (classification accuracy / retrieval Recall@K / BLEU / mAP).
-   * Cross-modal alignment evaluation & representation similarity.
-   * Controlled ablation analyzing fusion mechanisms vs unimodal backbones.
+### Key Findings
+* **Multimodal Beats Unimodal:** All three fusion configurations (**M3**, **M4**, **A1**) outperform both **M1 (Poster-only)** and **M2 (Plot-only)** on Macro-F1.
+* **Gated Fusion Controls Over-Prediction:** **M4** achieves the highest **Micro-F1 (`0.6605`)** and **Exact-Match Accuracy (`0.1850`)**, predicting `2.69` genres/movie on average (closest to the true `2.49`) with the lowest False Positives (`3,826` vs. `5,184` in Concat).
+* **Support vs. Conflict (Label-Aligned):**
+  * **Support (Synergy):** `141` films (`3.62%`) where a true genre missed by both M1 & M2 is recovered by M4 (notably *Animation* +16.18% F1 and *Film-Noir* +12.98% F1).
+  * **Same-Genre FP Conflict:** `647` films (`16.63%`) where Plot-only is correct (`0`) while Poster-only is wrong (`1`) and M4 follows M1; `255` films (`6.55%`) where Plot-only is 100% exact across all 23 genres and M4 adds a poster-aligned extra genre.
 
 ---
 
-## 📂 4. Directory Structure
+## 📂 3. Directory Structure
 
 ```text
 assignment3/
-├── README.md               # Assignment 3 documentation (this file)
-├── notebooks/              # Multimodal training & alignment notebooks
-├── src/                    # Modular encoders, cross-modal attention, and fusion heads
-├── checkpoints/            # Saved multimodal model checkpoints (.pth)
-├── figures/                # Cross-modal retrieval curves, attention heatmaps, ablation charts
-└── results/                # Quantitative benchmark CSVs and evaluation logs
+├── README.md                                       # Assignment 3 documentation (this file)
+├── notebooks/
+│   └── MM_IMDb_Multimodal_Assignment3.ipynb        # End-to-end Colab/PyTorch notebook
+├── checkpoints/
+│   ├── M1_best_checkpoint.pt                       # Best Poster-only head weights
+│   ├── M2_best_checkpoint.pt                       # Best Plot-only head weights
+│   ├── M3_best_checkpoint.pt                       # Best Simple Concat Fusion weights
+│   ├── M4_best_checkpoint.pt                       # Best Learned Gated Fusion weights
+│   └── A1_best_checkpoint.pt                       # Best Fixed 50/50 Gate ablation weights
+├── figures/
+│   ├── eda_sample_pairs.png                        # Representative poster + genre pairs
+│   ├── eda_genre_distribution.png                  # 23-genre frequency & label cardinality
+│   ├── eda_poster_stats.png                        # Poster resolution & aspect ratio
+│   ├── benchmark_comparison.png                    # Model comparison & top-12 per-genre F1
+│   ├── support_cases.png                           # Visual synergy examples
+│   ├── conflict_cases.png                          # Visual conflict examples
+│   └── error_analysis_fp_fn.png                    # TP vs. FP vs. FN error breakdown
+└── results/
+    ├── benchmark_results.csv                       # Test metrics across M1–M4 & A1
+    ├── per_class_f1.csv                            # F1 score for each of the 23 genres
+    ├── error_analysis_fp_fn.csv                    # TP / FP / FN & average predicted genres
+    ├── error_analysis_by_cardinality.csv           # Performance by true genre count (1 to 4+)
+    ├── latency_profiling.csv                       # Cached head vs. full E2E latency
+    ├── split_manifest.csv                          # Deduplicated 70/15/15 split manifest
+    └── test_predictions.csv                        # Sample-level predictions & M4 gate weights
 ```
 
 ---
 
-## 🚀 5. Quickstart & Instructions
+## 🚀 4. Quickstart & Reproduction
 
-```bash
-# 1. Navigate to Assignment 3 directory
-cd assignment3
-
-# 2. Install requirements
-pip install -r requirements.txt  # (To be populated upon M2 release)
-
-# 3. Run training pipeline
-python src/train.py --config configs/multimodal.yaml
-```
-
-*Updates, notebooks, checkpoint links, and evaluation results will be published progressively as milestones are reached.*
+1. Open [`notebooks/MM_IMDb_Multimodal_Assignment3.ipynb`](notebooks/MM_IMDb_Multimodal_Assignment3.ipynb) in **Google Colab** with a GPU runtime (**T4** or **L4**).
+2. Run **Section 1.1** to mount Google Drive and **Section 1.2** to download/cache `pranavmr/MM-IMDb` from HuggingFace.
+3. Execute the remaining cells sequentially to reproduce:
+   * MD5 deduplication & 70/15/15 splitting (`split_manifest.csv`)
+   * Frozen `ResNet-18` + `DistilBERT` feature caching
+   * Training & validation threshold tuning for `M1`–`M4` and `A1`
+   * Support/Conflict inspection, Error Analysis, and E2E latency profiling.
 
 ---
 
