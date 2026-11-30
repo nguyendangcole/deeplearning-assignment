@@ -675,9 +675,16 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
               Assignment-Specific AI Usage Disclosure
             </h2>
           </div>
-          <p className="text-[13px] text-[#434655] leading-relaxed">
-            Generative AI tools were used to assist with structuring the PyTorch multi-label notebook, refining evaluation scripts (validation threshold tuning, strict same-genre conflict analysis, error analysis), and drafting this webpage layout. All experiments, training runs on NVIDIA L4, checkpoints, metrics, and qualitative case inspections were executed and verified directly by the student.
-          </p>
+          <div className="p-4 bg-[#faf8ff] rounded-lg border border-[#eaedff] text-[13px] text-[#434655] space-y-1.5 leading-relaxed">
+            <div><strong className="text-[#131b2e]">Tool:</strong> Antigravity AI Assistant / ChatGPT</div>
+            <div><strong className="text-[#131b2e]">Used by:</strong> {COURSE_INFO.author} (Student ID: {COURSE_INFO.studentId})</div>
+            <div><strong className="text-[#131b2e]">Task:</strong> Structuring the PyTorch multi-label notebook, evaluation scripts, and Assignment 3 webpage layout</div>
+            <div><strong className="text-[#131b2e]">Prompt summary:</strong> Requested MM-IMDb multi-label pipeline setup, validation threshold tuning, label-aligned conflict/error analysis scripts, and clean web summary layout</div>
+            <div><strong className="text-[#131b2e]">AI contribution:</strong> Drafted notebook boilerplate, evaluation/plotting helpers, and React UI components</div>
+            <div><strong className="text-[#131b2e]">Student verification:</strong> Executed all training runs on NVIDIA L4, verified checkpoints, metrics, and qualitative cases directly against CSV outputs and PyTorch behavior</div>
+            <div><strong className="text-[#131b2e]">Affected files/sections:</strong> <code className="font-mono text-[11px]">assignment3/notebooks/MM_IMDb_Multimodal_Assignment3.ipynb</code>; <code className="font-mono text-[11px]">src/views/assignments/Assignment3View.tsx</code></div>
+            <div><strong className="text-[#131b2e]">Responsible member:</strong> {COURSE_INFO.author}</div>
+          </div>
         </div>
 
       </div>
