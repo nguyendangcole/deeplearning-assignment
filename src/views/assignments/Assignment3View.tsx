@@ -1,3 +1,5 @@
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
 import {
   ArrowLeft,
   ExternalLink,
@@ -28,6 +30,16 @@ interface AssignmentViewProps {
 }
 
 const BASE = import.meta.env.BASE_URL;
+
+function MathBlock({ math }: { math: string }) {
+  const html = katex.renderToString(math, { displayMode: true, throwOnError: false });
+  return <div className="my-1 overflow-x-auto" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+function InlineMath({ math }: { math: string }) {
+  const html = katex.renderToString(math, { displayMode: false, throwOnError: false });
+  return <span dangerouslySetInnerHTML={{ __html: html }} />;
+}
 
 const BENCHMARK_ROWS = [
   { id: 'M1', name: 'M1 · Poster-only (ResNet-18)', th: '0.15', macro: '0.3033', micro: '0.4438', exact: '0.0157', params: '75,671', time: '16.66s' },
@@ -373,23 +385,23 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
             <div className="p-3.5 bg-[#e2e7ff]/40 rounded-lg border border-[#0037b0]/30">
               <div className="font-mono text-[11px] font-semibold text-[#0037b0]">M4 · Improved</div>
               <div className="font-semibold text-[#131b2e] mt-0.5">Learned Gated Fusion</div>
-              <p className="text-[12px] text-[#515f74] mt-1">Learns a per-movie gate <em>g</em> &isin; [0,1] to weight poster vs. plot.</p>
+              <p className="text-[12px] text-[#515f74] mt-1">Learns a per-movie gate <InlineMath math="g \in (0,1)" /> to weight poster vs. plot.</p>
             </div>
             <div className="p-3.5 bg-[#faf8ff] rounded-lg border border-[#eaedff]">
               <div className="font-mono text-[11px] font-semibold text-[#515f74]">A1 · Ablation</div>
               <div className="font-semibold text-[#131b2e] mt-0.5">Fixed 50/50 Gate</div>
-              <p className="text-[12px] text-[#515f74] mt-1">Same as M4, but forces equal weight (<em>g = 0.5</em>) for all movies.</p>
+              <p className="text-[12px] text-[#515f74] mt-1">Same as M4, but forces equal weight (<InlineMath math="g = 0.5" />) for all movies.</p>
             </div>
           </div>
 
-          {/* Highlighted Fusion Formulas (Concat vs. Gated) */}
+          {/* Publication-grade KaTeX Fusion Formulas */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             <div className="p-4 bg-[#faf8ff] rounded-lg border border-[#eaedff] space-y-2">
               <div className="font-mono text-[11px] font-semibold text-[#0037b0] uppercase">
                 M3 · Simple Concatenation Fusion
               </div>
-              <div className="p-2.5 bg-white rounded border border-[#eaedff] font-mono text-[12px] text-[#131b2e] text-center">
-                z_fused = [ z_img ; z_txt ] &isin; &Ropf;^256
+              <div className="p-2.5 bg-white rounded border border-[#eaedff]">
+                <MathBlock math="\mathbf{z}_{\text{fused}} = \big[\,\mathbf{z}_{\text{img}} \,;\, \mathbf{z}_{\text{txt}}\,\big] \in \mathbb{R}^{256}" />
               </div>
               <p className="text-[12px] text-[#515f74] leading-relaxed">
                 Preserves all 128 poster and 128 plot features side by side without re-weighting, letting the downstream MLP decide how to combine them.
@@ -398,14 +410,14 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
 
             <div className="p-4 bg-[#e2e7ff]/30 rounded-lg border border-[#0037b0]/30 space-y-2">
               <div className="font-mono text-[11px] font-semibold text-[#0037b0] uppercase">
-                M4 · Learned Gated Fusion (vs. A1 Fixed g = 0.5)
+                M4 · Learned Gated Fusion (vs. A1 Fixed <InlineMath math="g = 0.5" />)
               </div>
-              <div className="p-2.5 bg-white rounded border border-[#eaedff] font-mono text-[12px] text-[#131b2e] text-center space-y-1">
-                <div>g = &sigma;( MLP([ z_img ; z_txt ]) ) &isin; [0, 1]</div>
-                <div>z_fused = g &middot; z_img + (1 &minus; g) &middot; z_txt &isin; &Ropf;^128</div>
+              <div className="p-2.5 bg-white rounded border border-[#eaedff] space-y-1">
+                <MathBlock math="g = \sigma\!\Big(W_2\,\text{ReLU}\big(W_1[\mathbf{z}_{\text{img}} \,;\, \mathbf{z}_{\text{txt}}]\big)\Big) \in (0, 1)" />
+                <MathBlock math="\mathbf{z}_{\text{fused}} = g\,\mathbf{z}_{\text{img}} + (1 - g)\,\mathbf{z}_{\text{txt}} \in \mathbb{R}^{128}" />
               </div>
               <p className="text-[12px] text-[#515f74] leading-relaxed">
-                Learns a sample-specific weight <em>g</em> per movie to dynamically emphasize the poster or the plot; A1 replaces <em>g</em> with a constant 0.5 to test if adaptive gating helps.
+                Learns a sample-specific weight <InlineMath math="g" /> per movie to dynamically emphasize the poster or the plot; A1 fixes <InlineMath math="g = 0.5" /> to test if adaptive gating helps.
               </p>
             </div>
           </div>
