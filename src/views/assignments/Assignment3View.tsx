@@ -20,6 +20,7 @@ import {
   CheckCircle2,
   Sparkles,
   Scale,
+  Download,
 } from 'lucide-react';
 import { COURSE_INFO } from '../../data';
 import { ViewType, ModalType } from '../../types';
@@ -29,7 +30,7 @@ interface AssignmentViewProps {
   onOpenModal?: (type: ModalType) => void;
 }
 
-const BASE = import.meta.env.BASE_URL;
+const BASE = (import.meta as any).env?.BASE_URL || '/';
 
 function MathBlock({ math }: { math: string }) {
   const html = katex.renderToString(math, { displayMode: true, throwOnError: false });
@@ -83,6 +84,16 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
             <span className="hidden sm:inline">CO3133 / Assignments</span>
             <span className="hidden sm:inline">/</span>
             <span className="font-semibold text-[#131b2e] bg-[#f2f3ff] px-2.5 py-1 rounded">Assignment 03</span>
+            <a
+              href={`${BASE}Murph_A3_Report.pdf`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#0037b0] hover:bg-[#00257a] text-white rounded-md text-[12px] font-medium transition-colors shadow-xs cursor-pointer ml-2"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Report PDF</span>
+              <ExternalLink className="w-3 h-3 opacity-80" />
+            </a>
           </div>
         </div>
       </div>
@@ -171,10 +182,30 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
           {/* Quick Deliverable Action Links */}
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
             <a
-              href={`${COURSE_INFO.repoUrl}/tree/main/assignment3`}
+              href={`${BASE}Murph_A3_Report.pdf`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center space-x-2 px-3.5 py-2 bg-[#0037b0] hover:bg-[#00257a] text-white rounded-lg text-[13px] font-medium transition-colors shadow-xs"
+            >
+              <FileText className="w-4 h-4" />
+              <span>View Report (PDF)</span>
+              <ExternalLink className="w-3 h-3 ml-1 opacity-70" />
+            </a>
+
+            <a
+              href={`${BASE}Murph_A3_Report.pdf`}
+              download="Murph_A3_Report.pdf"
+              className="inline-flex items-center space-x-2 px-3.5 py-2 bg-[#f2f3ff] hover:bg-[#e6e8ff] text-[#131b2e] rounded-lg text-[13px] font-medium transition-colors border border-[#eaedff]"
+            >
+              <Download className="w-4 h-4 text-[#0037b0]" />
+              <span>Download Report</span>
+            </a>
+
+            <a
+              href={`${COURSE_INFO.repoUrl}/tree/main/assignment3`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center space-x-2 px-3.5 py-2 bg-[#f2f3ff] hover:bg-[#e6e8ff] text-[#0037b0] rounded-lg text-[13px] font-medium transition-colors border border-[#eaedff]"
             >
               <Github className="w-4 h-4" />
               <span>Assignment 3 Code &amp; Artifacts</span>
@@ -700,8 +731,38 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
               <h2 className="font-serif text-[16px] font-medium text-[#131b2e]">Report &amp; Slides</h2>
             </div>
             <p className="text-[13px] text-[#515f74]">
-              Technical report (<code className="font-mono text-[11px]">GroupName_A3_Report.pdf</code>) and presentation slides will be linked here upon final export.
+              Document: <code className="font-mono text-[11px] bg-[#f2f3ff] px-1.5 py-0.5 rounded text-[#0037b0] font-semibold">Murph_A3_Report.pdf</code> · Presentation slides will be linked here upon final export.
             </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href={`${BASE}Murph_A3_Report.pdf`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#0037b0] hover:bg-[#00257a] text-white rounded-lg text-[12px] font-medium transition-colors shadow-xs"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>View Full Report (PDF)</span>
+                <ExternalLink className="w-3 h-3 opacity-80" />
+              </a>
+              <a
+                href={`${BASE}Murph_A3_Report.pdf`}
+                download="Murph_A3_Report.pdf"
+                className="inline-flex items-center space-x-1.5 px-3 py-2 bg-[#f2f3ff] hover:bg-[#e6e8ff] text-[#131b2e] rounded-lg text-[12px] font-medium transition-colors border border-[#eaedff]"
+              >
+                <Download className="w-3.5 h-3.5 text-[#0037b0]" />
+                <span>Download PDF</span>
+              </a>
+              <a
+                href={`${COURSE_INFO.repoUrl}/blob/main/assignment3/Murph_A3_Report.pdf`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center space-x-1.5 px-3 py-2 bg-[#f2f3ff] hover:bg-[#e6e8ff] text-[#0037b0] rounded-lg text-[12px] font-medium transition-colors border border-[#eaedff]"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub PDF</span>
+                <ExternalLink className="w-3 h-3 opacity-70" />
+              </a>
+            </div>
           </div>
 
           <div className="bg-white p-6 rounded-xl border border-[#eaedff] shadow-xs space-y-3">

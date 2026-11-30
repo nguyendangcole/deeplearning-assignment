@@ -87,6 +87,32 @@ export default function AssignmentsSection({ onNavigateView }: AssignmentsSectio
                     </a>
                   </div>
                 )}
+
+                {asg.id === 'asg-03' && (
+                  <div className="pt-3 border-t border-[#f2f3ff] flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                    <span className="px-2 py-0.5 bg-[#eef4ff] text-[#0037b0] rounded font-semibold">
+                      MM-IMDb (25,945 Pairs)
+                    </span>
+                    <a
+                      href={`${((import.meta as any).env?.BASE_URL || '/').replace(/\/$/, '')}/Murph_A3_Report.pdf`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-2 py-0.5 bg-[#eef4ff] text-[#0037b0] hover:bg-[#dce7ff] rounded font-semibold transition-colors inline-flex items-center gap-0.5"
+                    >
+                      <span>Report (PDF)</span>
+                      <span>↗</span>
+                    </a>
+                    <a
+                      href="https://github.com/nguyendangcole/deeplearning-assignment/tree/main/assignment3"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-2 py-0.5 bg-[#1e293b]/10 text-[#1e293b] hover:bg-[#1e293b]/20 rounded font-semibold transition-colors inline-flex items-center gap-0.5"
+                    >
+                      <span>GitHub Repo</span>
+                      <span>↗</span>
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* Action Button: View Assignment */}

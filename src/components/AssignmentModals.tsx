@@ -410,8 +410,20 @@ export default function AssignmentModals({
                   </span>
                 </div>
                 <p className="text-[#434655]">
-                  Assignment 03 explores cross-attention mechanisms, joint image-text latent representations, and multimodal zero-shot generalization.
+                  Assignment 03 explores multimodal movie genre classification on MM-IMDb (25,945 poster + plot pairs across 23 genres) using ResNet-18, DistilBERT, Concatenation, and Learned Gated Fusion.
                 </p>
+                <div className="flex flex-wrap items-center gap-3 pt-2 text-[12px]">
+                  <a
+                    href={`${((import.meta as any).env?.BASE_URL || '/').replace(/\/$/, '')}/Murph_A3_Report.pdf`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:underline flex items-center gap-1 font-medium text-[#0037b0]"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>View PDF Report</span>
+                    <ExternalLink className="w-2.5 h-2.5 opacity-80" />
+                  </a>
+                </div>
               </div>
 
               <section className="space-y-2">
