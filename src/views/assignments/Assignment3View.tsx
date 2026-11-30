@@ -381,6 +381,34 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
               <p className="text-[12px] text-[#515f74] mt-1">Same as M4, but forces equal weight (<em>g = 0.5</em>) for all movies.</p>
             </div>
           </div>
+
+          {/* Highlighted Fusion Formulas (Concat vs. Gated) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div className="p-4 bg-[#faf8ff] rounded-lg border border-[#eaedff] space-y-2">
+              <div className="font-mono text-[11px] font-semibold text-[#0037b0] uppercase">
+                M3 · Simple Concatenation Fusion
+              </div>
+              <div className="p-2.5 bg-white rounded border border-[#eaedff] font-mono text-[12px] text-[#131b2e] text-center">
+                z_fused = [ z_img ; z_txt ] &isin; &Ropf;^256
+              </div>
+              <p className="text-[12px] text-[#515f74] leading-relaxed">
+                Preserves all 128 poster and 128 plot features side by side without re-weighting, letting the downstream MLP decide how to combine them.
+              </p>
+            </div>
+
+            <div className="p-4 bg-[#e2e7ff]/30 rounded-lg border border-[#0037b0]/30 space-y-2">
+              <div className="font-mono text-[11px] font-semibold text-[#0037b0] uppercase">
+                M4 · Learned Gated Fusion (vs. A1 Fixed g = 0.5)
+              </div>
+              <div className="p-2.5 bg-white rounded border border-[#eaedff] font-mono text-[12px] text-[#131b2e] text-center space-y-1">
+                <div>g = &sigma;( MLP([ z_img ; z_txt ]) ) &isin; [0, 1]</div>
+                <div>z_fused = g &middot; z_img + (1 &minus; g) &middot; z_txt &isin; &Ropf;^128</div>
+              </div>
+              <p className="text-[12px] text-[#515f74] leading-relaxed">
+                Learns a sample-specific weight <em>g</em> per movie to dynamically emphasize the poster or the plot; A1 replaces <em>g</em> with a constant 0.5 to test if adaptive gating helps.
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* =========================================================================
