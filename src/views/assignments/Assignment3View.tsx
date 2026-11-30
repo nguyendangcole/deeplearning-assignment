@@ -341,9 +341,16 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
             Both encoders are kept frozen to extract clean, reusable representations once per movie: <strong className="text-[#131b2e]">ResNet-18</strong> encodes each poster into a 512-d visual vector, and <strong className="text-[#131b2e]">DistilBERT</strong> encodes each plot into a 768-d text vector. All five models share the exact same training loop, optimizer (<code className="text-[12px]">AdamW</code>), and <code className="text-[12px]">BCEWithLogitsLoss</code> over 23 independent genre outputs.
           </p>
 
-          {/* Simple Pipeline Flow */}
-          <div className="p-4 bg-[#f2f3ff] rounded-lg border border-[#d0d7ff] font-mono text-[12px] text-[#131b2e] text-center overflow-x-auto">
-            Poster + Plot &rarr; Frozen Encoders (ResNet-18 &amp; DistilBERT) &rarr; 128-d Projections &rarr; Fusion (Concat / Gated) &rarr; 23 Genre Probabilities
+          {/* Publication-style Architecture & Fusion Pipeline Diagram */}
+          <div className="border border-[#eaedff] rounded-lg overflow-hidden bg-white">
+            <img
+              src={`${BASE}assignment3/figures/methodology_pipeline.png`}
+              alt="MM-IMDb Multimodal Architecture and Gated Fusion Pipeline"
+              className="w-full h-auto object-contain"
+            />
+            <div className="p-3 text-[12px] text-[#515f74] bg-[#faf8ff] border-t border-[#eaedff]">
+              <strong>End-to-End Multimodal Pipeline:</strong> Frozen <code>ResNet-18</code> (512-d) and <code>DistilBERT</code> (768-d) features are projected into a shared 128-d space, combined via Concatenation (M3) or Learned/Fixed Gating (M4/A1), and trained with <code>BCEWithLogitsLoss</code> over 23 genres.
+            </div>
           </div>
 
           {/* 5 Models Grid */}
