@@ -10,7 +10,7 @@
 **Multi-Label Movie Genre Classification from Posters & Plot Summaries using Gated Multimodal Fusion (MM-IMDb)**  
 *Faculty of Computer Science and Engineering — Ho Chi Minh City University of Technology (HCMUT)*
 
-[Live Web Showcase](https://nguyendangcole.github.io/deeplearning-assignment/#/assignment-3) • [Main Repository](https://github.com/nguyendangcole/deeplearning-assignment) • [Notebook](notebooks/MM_IMDb_Multimodal_Assignment3.ipynb)
+[Live Web Showcase](https://nguyendangcole.github.io/deeplearning-assignment/#/assignment-3) • [Technical Report](Murph_A3_Report.pdf) • [Presentation Slides](Murph_A3_slide.pdf) • [YouTube Video](https://youtu.be/nVeZtc6xXV4) • [Notebook](notebooks/MM_IMDb_Multimodal_Assignment3.ipynb)
 
 </div>
 
@@ -27,6 +27,7 @@
 | **Dataset** | **MM-IMDb** (`pranavmr/MM-IMDb`, Apache-2.0) — 25,945 clean Poster + Plot pairs |
 | **Hardware** | NVIDIA L4 GPU (Google Colab) |
 | **Contribution** | **30%** of total course project grade |
+| **Deliverables** | [Report (`Murph_A3_Report.pdf`)](Murph_A3_Report.pdf) · [Slides (`Murph_A3_slide.pdf`)](Murph_A3_slide.pdf) · [YouTube Video](https://youtu.be/nVeZtc6xXV4) |
 
 ---
 
@@ -56,6 +57,8 @@ Both encoders are frozen (`ResNet-18` 512-d for posters; `DistilBERT` 768-d for 
 ```text
 assignment3/
 ├── README.md                                       # Assignment 3 documentation (this file)
+├── Murph_A3_Report.pdf                             # Technical report (PDF)
+├── Murph_A3_slide.pdf                              # Oral defense presentation slides (PDF)
 ├── notebooks/
 │   └── MM_IMDb_Multimodal_Assignment3.ipynb        # End-to-end Colab/PyTorch notebook
 ├── checkpoints/
@@ -99,5 +102,8 @@ assignment3/
 ## 🔗 References & Navigation
 
 * 🌐 **Interactive Web Portfolio:** [https://nguyendangcole.github.io/deeplearning-assignment/#/assignment-3](https://nguyendangcole.github.io/deeplearning-assignment/#/assignment-3)
+* 📄 **Technical Report:** [`Murph_A3_Report.pdf`](Murph_A3_Report.pdf)
+* 📊 **Presentation Slides:** [`Murph_A3_slide.pdf`](Murph_A3_slide.pdf)
+* 🎥 **Oral Defense Video (YouTube):** [https://youtu.be/nVeZtc6xXV4](https://youtu.be/nVeZtc6xXV4)
 * 📖 **Course Handbook:** [handbook-ene.pdf](../handbook-ene.pdf)
 * 🏠 **Root Repository:** [deeplearning-assignment](https://github.com/nguyendangcole/deeplearning-assignment)
