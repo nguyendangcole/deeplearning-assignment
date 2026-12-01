@@ -10,6 +10,8 @@ export default function SlidesSection({ onNavigateView }: SlidesSectionProps) {
   const slide1DownloadName = 'CO3133-Semester-261 – Group [2352821] – Assignment [1].pdf';
   const slide2PdfUrl = `${base}assignment2_slides.pdf`;
   const slide2DownloadName = 'CO3133-Semester-261 – Group [2352821] – Assignment [2].pdf';
+  const slide3PdfUrl = `${base}Murph_A3_slide.pdf`;
+  const slide3DownloadName = 'Murph_A3_slide.pdf';
 
   return (
     <section id="slides" className="w-full py-12 lg:py-16 bg-white border-t border-[#eaedff]">
@@ -31,6 +33,63 @@ export default function SlidesSection({ onNavigateView }: SlidesSectionProps) {
 
         {/* Slide Showcase Cards */}
         <div className="space-y-6">
+          {/* Assignment 3 Slide Card */}
+          <div className="bg-[#fbfcfe] rounded-xl border border-[#eaedff] p-6 sm:p-7 shadow-xs space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 bg-[#dcfce7] text-[#166534] font-mono text-[11px] font-bold uppercase rounded border border-[#bbf7d0]">
+                    Assignment 03 Slide Deck
+                  </span>
+                  <span className="font-mono text-[11px] text-[#515f74]">
+                    PDF Presentation · 1.3 MB
+                  </span>
+                </div>
+                <h3 className="text-[18px] font-semibold text-[#131b2e] leading-snug pt-1">
+                  CO3133-Semester-261 – Group [2352821] – Assignment [3].pdf
+                </h3>
+                <p className="text-[13px] text-[#515f74]">
+                  Multi-Label Movie Genre Prediction from Posters &amp; Plots via Gated Multimodal Fusion on MM-IMDb (25,945 pairs).
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a
+                  href={slide3PdfUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center space-x-2 px-4 py-2.5 bg-[#0037b0] hover:bg-[#00257a] text-white rounded-lg text-[13px] font-semibold transition-colors shadow-xs cursor-pointer"
+                >
+                  <Presentation className="w-4 h-4" />
+                  <span>View Slides (PDF)</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                </a>
+
+                <a
+                  href={slide3PdfUrl}
+                  download={slide3DownloadName}
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 bg-[#f2f3ff] hover:bg-[#e2e7ff] text-[#131b2e] rounded-lg text-[13px] font-semibold transition-colors border border-[#eaedff] cursor-pointer"
+                >
+                  <Download className="w-4 h-4 text-[#0037b0]" />
+                  <span>Download</span>
+                </a>
+
+                {onNavigateView && (
+                  <button
+                    onClick={() => {
+                      onNavigateView('assignment-3');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="inline-flex items-center space-x-1 px-3 py-2.5 bg-white hover:bg-[#f2f3ff] text-[#0037b0] rounded-lg text-[13px] font-semibold transition-colors border border-[#eaedff] cursor-pointer"
+                  >
+                    <span>Full Details</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
           {/* Assignment 2 Slide Card */}
           <div className="bg-[#fbfcfe] rounded-xl border border-[#eaedff] p-6 sm:p-7 shadow-xs space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

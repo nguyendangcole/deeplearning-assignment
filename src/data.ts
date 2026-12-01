@@ -122,12 +122,18 @@ export const VIDEO_PRESENTATIONS: VideoPresentation[] = [
   },
   {
     id: 'vid-03',
+    modalKey: 'video-3',
     assignmentTag: 'ASSIGNMENT 03 DEFENSE',
-    title: 'Multimodal Representation & Cross-Modal Evaluation',
+    title: 'CO3133-Semester-261 – Group 2352821 – Assignment 3',
     description:
-      'Final oral defense covering text-to-vision alignment, contrastive projection heads, and zero-shot reasoning.',
-    duration: 'TBD',
-    isUpcoming: true,
+      'Official oral defense walkthrough covering multi-label movie genre prediction on MM-IMDb (25,945 poster + plot pairs) using ResNet-18, DistilBERT, Concatenation, and Learned Gated Fusion.',
+    duration: 'YouTube HD',
+    thumbnailUrl: 'https://i.ytimg.com/vi/nVeZtc6xXV4/hqdefault.jpg',
+    videoUrl: 'https://www.youtube.com/embed/nVeZtc6xXV4',
+    youtubeUrl: 'https://youtu.be/nVeZtc6xXV4',
+    slidesUrl: 'Murph_A3_slide.pdf',
+    slidesFilename: 'Murph_A3_slide.pdf',
+    isUpcoming: false,
   },
 ];
 

@@ -12,7 +12,7 @@ export default function VideoPlayerModal({ activeModal, onClose }: VideoPlayerMo
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
 
-  if (!activeModal || (activeModal !== 'video-1' && activeModal !== 'video-2')) {
+  if (!activeModal || (activeModal !== 'video-1' && activeModal !== 'video-2' && activeModal !== 'video-3')) {
     return null;
   }
 

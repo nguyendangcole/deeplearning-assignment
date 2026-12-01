@@ -95,6 +95,26 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
               <span>Report PDF</span>
               <ExternalLink className="w-3 h-3 opacity-80" />
             </a>
+            <a
+              href={`${BASE}Murph_A3_slide.pdf`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#f2f3ff] hover:bg-[#e2e7ff] text-[#0037b0] border border-[#d5e3fc] rounded-md text-[12px] font-medium transition-colors shadow-xs cursor-pointer ml-1"
+            >
+              <Presentation className="w-3.5 h-3.5" />
+              <span>Slides</span>
+              <ExternalLink className="w-3 h-3 opacity-80" />
+            </a>
+            <a
+              href="https://youtu.be/nVeZtc6xXV4"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#ff0000]/10 hover:bg-[#ff0000]/20 text-[#cc0000] border border-[#ff0000]/20 rounded-md text-[12px] font-medium transition-colors shadow-xs cursor-pointer ml-1"
+            >
+              <Video className="w-3.5 h-3.5" />
+              <span>Video</span>
+              <ExternalLink className="w-3 h-3 opacity-80" />
+            </a>
           </div>
         </div>
       </div>
@@ -203,6 +223,17 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
             </a>
 
             <a
+              href={`${BASE}Murph_A3_slide.pdf`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center space-x-2 px-3.5 py-2 bg-[#f2f3ff] hover:bg-[#e6e8ff] text-[#0037b0] rounded-lg text-[13px] font-medium transition-colors border border-[#eaedff]"
+            >
+              <Presentation className="w-4 h-4" />
+              <span>View Slides (PDF)</span>
+              <ExternalLink className="w-3 h-3 ml-1 opacity-70" />
+            </a>
+
+            <a
               href={`${COURSE_INFO.repoUrl}/tree/main/assignment3`}
               target="_blank"
               rel="noreferrer"
@@ -211,6 +242,17 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
               <Github className="w-4 h-4" />
               <span>Assignment 3 Code &amp; Artifacts</span>
               <ExternalLink className="w-3 h-3 ml-1 opacity-70" />
+            </a>
+
+            <a
+              href="https://youtu.be/nVeZtc6xXV4"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center space-x-2 px-3.5 py-2 bg-[#ff0000]/10 hover:bg-[#ff0000]/20 text-[#cc0000] rounded-lg text-[13px] font-medium transition-colors border border-[#ff0000]/20"
+            >
+              <Video className="w-4 h-4" />
+              <span>Watch Presentation Video</span>
+              <ExternalLink className="w-3 h-3 ml-1 opacity-80" />
             </a>
 
             <a
@@ -786,23 +828,93 @@ export default function Assignment3View({ onNavigate }: AssignmentViewProps) {
            ========================================================================= */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-white p-6 rounded-xl border border-[#eaedff] shadow-xs space-y-3">
-            <div className="flex items-center space-x-2 border-b border-[#f2f3ff] pb-2.5">
-              <Presentation className="w-4 h-4 text-[#0037b0]" />
-              <h2 className="font-serif text-[16px] font-medium text-[#131b2e]">Presentation Slides</h2>
+            <div className="flex items-center justify-between border-b border-[#f2f3ff] pb-2.5">
+              <div className="flex items-center space-x-2">
+                <Presentation className="w-4 h-4 text-[#0037b0]" />
+                <h2 className="font-serif text-[16px] font-medium text-[#131b2e]">Presentation Slides</h2>
+              </div>
+              <span className="px-2 py-0.5 bg-[#dcfce7] text-[#166534] font-mono text-[10px] font-semibold uppercase rounded">
+                Final Deck
+              </span>
             </div>
-            <p className="text-[13px] text-[#515f74]">
-              Oral defense slides (<code className="font-mono text-[11px] bg-[#f2f3ff] px-1.5 py-0.5 rounded text-[#131b2e]">CO3133-Semester-261 – Group [2352821] – Assignment [3].pdf</code>) will be linked here upon final export.
-            </p>
+            <div className="space-y-1 text-[13px] text-[#515f74]">
+              <p className="font-medium text-[#131b2e]">
+                CO3133-Semester-261 – Group [2352821] – Assignment [3]
+              </p>
+              <p className="text-[12px]">
+                Document: <code className="font-mono text-[11px] bg-[#f2f3ff] px-1.5 py-0.5 rounded text-[#0037b0] font-semibold">Murph_A3_slide.pdf</code>
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href={`${BASE}Murph_A3_slide.pdf`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#0037b0] hover:bg-[#00257a] text-white rounded-lg text-[12px] font-medium transition-colors shadow-xs"
+              >
+                <Presentation className="w-3.5 h-3.5" />
+                <span>View Slides (PDF)</span>
+                <ExternalLink className="w-3 h-3 opacity-80" />
+              </a>
+              <a
+                href={`${BASE}Murph_A3_slide.pdf`}
+                download="Murph_A3_slide.pdf"
+                className="inline-flex items-center space-x-1.5 px-3 py-2 bg-[#f2f3ff] hover:bg-[#e6e8ff] text-[#131b2e] rounded-lg text-[12px] font-medium transition-colors border border-[#eaedff]"
+              >
+                <Download className="w-3.5 h-3.5 text-[#0037b0]" />
+                <span>Download Slides</span>
+              </a>
+              <a
+                href={`${COURSE_INFO.repoUrl}/blob/main/assignment3/Murph_A3_slide.pdf`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center space-x-1.5 px-3 py-2 bg-[#f2f3ff] hover:bg-[#e6e8ff] text-[#0037b0] rounded-lg text-[12px] font-medium transition-colors border border-[#eaedff]"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub PDF</span>
+                <ExternalLink className="w-3 h-3 opacity-70" />
+              </a>
+            </div>
           </div>
 
           <div className="bg-white p-6 rounded-xl border border-[#eaedff] shadow-xs space-y-3">
-            <div className="flex items-center space-x-2 border-b border-[#f2f3ff] pb-2.5">
-              <Video className="w-4 h-4 text-[#0037b0]" />
-              <h2 className="font-serif text-[16px] font-medium text-[#131b2e]">YouTube Presentation Video</h2>
+            <div className="flex items-center justify-between border-b border-[#f2f3ff] pb-2.5">
+              <div className="flex items-center space-x-2">
+                <Video className="w-4 h-4 text-[#ff0000]" />
+                <h2 className="font-serif text-[16px] font-medium text-[#131b2e]">YouTube Presentation Video</h2>
+              </div>
+              <span className="px-2 py-0.5 bg-[#ff0000]/10 text-[#cc0000] font-mono text-[10px] font-semibold uppercase rounded">
+                YouTube HD
+              </span>
             </div>
-            <p className="text-[13px] text-[#515f74]">
-              Title format: <code className="font-mono text-[11px] bg-[#f2f3ff] px-1.5 py-0.5 rounded text-[#131b2e]">CO3133-Semester-261 – Group 2352821 – Assignment 3</code>
-            </p>
+            <div className="space-y-1 text-[13px] text-[#515f74]">
+              <p className="font-medium text-[#131b2e]">
+                CO3133-Semester-261 – Group 2352821 – Assignment 3
+              </p>
+              <div className="font-mono text-[11px] text-[#0037b0]">
+                URL:{' '}
+                <a
+                  href="https://youtu.be/nVeZtc6xXV4"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline font-semibold"
+                >
+                  https://youtu.be/nVeZtc6xXV4
+                </a>
+              </div>
+            </div>
+            <div className="pt-1">
+              <a
+                href="https://youtu.be/nVeZtc6xXV4"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center space-x-2 px-4 py-2 bg-[#ff0000] hover:bg-[#cc0000] text-white rounded-lg text-[12px] font-semibold transition-colors shadow-xs"
+              >
+                <Video className="w-3.5 h-3.5" />
+                <span>Watch on YouTube</span>
+                <ExternalLink className="w-3 h-3 opacity-90" />
+              </a>
+            </div>
           </div>
         </div>
 

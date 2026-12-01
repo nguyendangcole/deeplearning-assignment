@@ -6,6 +6,7 @@ export type ModalType =
   | 'ai-usage'
   | 'video-1'
   | 'video-2'
+  | 'video-3'
   | 'author-profile';
 
 export type ViewType = 'home' | 'assignment-1' | 'assignment-2' | 'assignment-3';
@@ -30,7 +31,7 @@ export interface Assignment {
 
 export interface VideoPresentation {
   id: string;
-  modalKey?: 'video-1' | 'video-2';
+  modalKey?: 'video-1' | 'video-2' | 'video-3';
   assignmentTag: string;
   title: string;
   description: string;

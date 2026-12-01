@@ -103,6 +103,24 @@ export default function AssignmentsSection({ onNavigateView }: AssignmentsSectio
                       <span>↗</span>
                     </a>
                     <a
+                      href={`${((import.meta as any).env?.BASE_URL || '/').replace(/\/$/, '')}/Murph_A3_slide.pdf`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-2 py-0.5 bg-[#eef4ff] text-[#0037b0] hover:bg-[#dce7ff] rounded font-semibold transition-colors inline-flex items-center gap-0.5"
+                    >
+                      <span>Slides (PDF)</span>
+                      <span>↗</span>
+                    </a>
+                    <a
+                      href="https://youtu.be/nVeZtc6xXV4"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-2 py-0.5 bg-[#ff0000]/10 text-[#c00] hover:bg-[#ff0000]/20 rounded font-semibold transition-colors inline-flex items-center gap-0.5"
+                    >
+                      <span>YouTube Video</span>
+                      <span>↗</span>
+                    </a>
+                    <a
                       href="https://github.com/nguyendangcole/deeplearning-assignment/tree/main/assignment3"
                       target="_blank"
                       rel="noreferrer"
